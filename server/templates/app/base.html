@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HR & Payroll{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/stylex.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">HR<span>Pay</span></div>
+    <p class="tenant">{{ tenant_name }}</p>
+    <nav>
+      <a href="/app/dashboard/">Dashboard</a>
+      {% if user_role == "hr" or user_role == "manager" %}
+      <a href="/app/employees/">Employees</a>
+      <a href="/app/departments/">Departments</a>
+      <a href="/app/attendance/">Attendance</a>
+      {% endif %}
+      <a href="/app/leaves/">Leaves</a>
+      <a href="/app/salaries/">Salary slips</a>
+      <a href="/app/report/">Report</a>
+      {% if user_role == "hr" %}<a href="/app/billing/">Billing</a>{% endif %}
+      <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="sideToggle">&#9776;</button>
+      <h1>{% block heading %}{% endblock %}</h1>
+      <span class="role-chip">{{ user_role }}</span>
+    </header>
+    <div class="content">{% block content %}{% endblock %}</div>
+  </main>
+  <script src="{% static 'js/common.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

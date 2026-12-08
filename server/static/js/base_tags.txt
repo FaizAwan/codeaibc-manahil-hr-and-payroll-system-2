@@ -1,0 +1,2 @@
+Note: each app template loads its JS with {% static %}. The "data-role" attribute
+used by js/employees.js, js/leaves.js and js/salaries.js is read from <body data-role="{{ user_role }}">.

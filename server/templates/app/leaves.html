@@ -1,0 +1,29 @@
+{% extends "app/base.html" %}
+{% block title %}Leaves{% endblock %}
+{% block heading %}Leave requests{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <input type="search" id="searchBox" placeholder="Search leaves...">
+  <button class="btn btn-primary" id="addBtn">Request leave</button>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Employee</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<div class="modal" id="modal" hidden>
+  <form class="modal-card" id="form" novalidate>
+    <h3 id="modalTitle">Leave request</h3>
+    <div class="field"><label>Start date</label><input name="start_date" type="date" required></div>
+    <div class="field"><label>End date</label><input name="end_date" type="date" required></div>
+    <div class="field"><label>Reason</label><input name="reason"></div>
+    <p class="status" id="formStatus"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% load static %}{% static 'js/leaves.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "app/base.html" %}
+{% block title %}Billing{% endblock %}
+{% block heading %}Subscription & billing{% endblock %}
+{% block content %}
+<div class="card">
+  <h3>Business plan — PKR 6,000 / month</h3>
+  <p id="subInfo" class="muted">Checking subscription...</p>
+  <form id="payForm" class="form-card" novalidate>
+    <div class="field"><label>Payment method</label>
+      <select name="method">
+        <option value="jazzcash">JazzCash</option>
+        <option value="easypaisa">EasyPaisa</option>
+        <option value="card">Card</option>
+        <option value="bank">Bank transfer (needs super admin approval)</option>
+      </select>
+    </div>
+    <div class="field"><label>Transaction reference / transfer ID</label><input name="reference"></div>
+    <button class="btn btn-primary" type="submit">Submit payment</button>
+    <p class="status" id="payStatus"></p>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% load static %}{% static 'js/billing.js' %}"></script>
+{% endblock %}

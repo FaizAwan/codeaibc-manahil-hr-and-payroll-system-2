@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR & Payroll System | Login</title>
+  <link rel="stylesheet" href="css/stylex.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">HR<span>Pay</span></a>
+      <div class="nav-actions">
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container narrow">
+      <form id="loginForm" class="form-card" novalidate>
+        <h2>Login</h2>
+        <div class="field"><label for="lUser">Username or email</label><input id="lUser" name="username" type="text" required></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" name="password" type="password" required></div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <p class="status" id="loginStatus" role="status"></p>
+        <p class="muted">No account? <a href="signup.html">Sign up</a></p>
+      </form>
+    </div>
+  </section>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

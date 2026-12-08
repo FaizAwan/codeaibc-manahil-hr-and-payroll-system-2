@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR & Payroll System | Sign up</title>
+  <link rel="stylesheet" href="css/stylex.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">HR<span>Pay</span></a>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+      </div>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container narrow">
+      <form id="signupForm" class="form-card" novalidate>
+        <h2>Create your business workspace</h2>
+        <p class="muted">Plan: PKR 6,000 / month. You will pay after sign up from your dashboard.</p>
+        <div class="field"><label for="sBiz">Business name</label><input id="sBiz" name="business_name" type="text" required></div>
+        <div class="field"><label for="sName">Your full name</label><input id="sName" name="full_name" type="text" required></div>
+        <div class="field"><label for="sEmail">Email</label><input id="sEmail" name="email" type="email" required></div>
+        <div class="field"><label for="sPass">Password (min 8 characters)</label><input id="sPass" name="password" type="password" minlength="8" required></div>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <p class="status" id="signupStatus" role="status"></p>
+        <p class="muted">Already registered? <a href="login.html">Login</a></p>
+      </form>
+    </div>
+  </section>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

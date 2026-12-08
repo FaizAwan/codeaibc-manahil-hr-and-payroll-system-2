@@ -1,0 +1,9 @@
+{% extends "app/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stat-grid" id="statGrid"><p class="muted">Loading...</p></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% load static %}{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

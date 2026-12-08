@@ -1,0 +1,4 @@
+Notes for students:
+- The sidebar links point to /app/... pages. Each page calls the JSON API with fetch.
+- Tenants with unpaid or expired subscriptions are sent to /app/billing/ by the
+  SubscriptionMiddleware (accounts/middleware.py).

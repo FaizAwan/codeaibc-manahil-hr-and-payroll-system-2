@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/stylex.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="app-body">
+  <main class="app-main" style="margin-left:0">
+    <header class="topbar"><h1>Super admin panel</h1></header>
+    <div class="content">
+      <section class="card">
+        <h3>Tenants</h3>
+        <div class="toolbar"><input type="search" id="tSearch" placeholder="Search tenant..."></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Business</th><th>Users</th><th>Employees</th><th>Subscription</th><th>Expires</th><th></th></tr></thead>
+          <tbody id="tenantRows"></tbody>
+        </table></div>
+      </section>
+      <section class="card">
+        <h3>Payments</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tenant</th><th>Amount</th><th>Method</th><th>Reference</th><th>Status</th><th></th></tr></thead>
+          <tbody id="payRows"></tbody>
+        </table></div>
+      </section>
+      <section class="card">
+        <h3>Plans</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Price (PKR)</th><th>Days</th><th>Active</th></tr></thead>
+          <tbody id="planRows"></tbody>
+        </table></div>
+      </section>
+      <p><a href="{% url 'logout_placeholder' %}" hidden></a></p>
+    </div>
+  </main>
+  <script src="{% static 'js/super.js' %}"></script>
+</body>
+</html>
